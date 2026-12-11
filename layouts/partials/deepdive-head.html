@@ -25,8 +25,12 @@
   <meta property="og:description" content="{{ $desc }}">
   <meta property="og:type" content="article">
   <meta property="og:url" content="{{ $url }}">
+  {{- if .Params.ogImage }}
+  <meta property="og:image" content="{{ .Permalink }}{{ .Params.ogImage }}">
+  {{- else }}
   {{- with resources.Get (printf "s/img/%s" ((.Site.Params.ogImage) | default .Site.Params.photo)) }}
   <meta property="og:image" content="{{ .Permalink }}?v={{ .Content | md5 }}">
+  {{- end }}
   {{- end }}
   <meta property="og:locale" content="{{ .Site.Language.Locale }}">
   {{- with .Date }}

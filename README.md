@@ -62,6 +62,9 @@ outputs = ["html"]                     # skip the .md/llms output; a bespoke pag
 [params]
 # Optional. Stylised browser <title>. Without it the title is "<title> — <site>".
 htmlTitle = "The Descent — Short title"
+# Optional. og:image for this essay, relative to its directory URL; this one is
+# static/<section>/<slug>/assets/hero.webp. Without it the site-wide image is used.
+ogImage = "assets/hero.webp"
 # Optional. footer = false  to suppress the shared footer for this essay.
 +++
 ```
@@ -86,7 +89,7 @@ first, with its date) and links to it. No index to maintain.
 - Umami analytics (`analyticsID`/`analyticsSrc` from the site's `hugo.toml`) —
   correct per site, impossible to forget
 - canonical URL, description, author, favicons, `theme-color`
-- OpenGraph + Twitter card tags, `og:image` (site photo, or `params.ogImage`)
+- OpenGraph + Twitter card tags, `og:image` (the essay's `params.ogImage`, else the site's `ogImage` or photo)
 - a **shared footer**: the site's social links, Telegram channels, and newsletter
   (same `hugo.toml` params the sidebar uses, so always in the right language),
   a "Share on Hacker News" button on sites with `enableHackerNews = true`, and a
