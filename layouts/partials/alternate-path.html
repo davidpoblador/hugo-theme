@@ -1,0 +1,13 @@
+{{- /* ABOUTME: Path of a page's equivalent in another language, from its langUrl front matter. */ -}}
+{{- /* ABOUTME: Takes a dict with "page" and "hreflang"; returns "" when the page has no equivalent there. */ -}}
+{{- $path := "" -}}
+{{- with .page.Params.langUrl -}}
+  {{- if reflect.IsMap . -}}
+    {{- with index . $.hreflang -}}
+      {{- $path = . -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $path = . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $path -}}
