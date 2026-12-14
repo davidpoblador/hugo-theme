@@ -44,8 +44,25 @@
   {{- with .Site.Params.analyticsID }}
   <script data-website-id="{{ . }}" defer src="{{ $.Site.Params.analyticsSrc }}"></script>
   {{- end }}
+  {{- $canonical := replace .Permalink "/index.html" "/" -}}
+  {{- $hasAlternate := false -}}
+  {{- range .Site.Params.alternates -}}
+    {{- if and (ne .hreflang "x-default") (ne .hreflang $.Site.Language.Locale) (partial "alternate-path.html" (dict "page" $ "hreflang" .hreflang)) -}}
+      {{- $hasAlternate = true -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if .IsHome }}
   {{- range .Site.Params.alternates }}
-  <link rel="alternate" hreflang="{{ .hreflang }}" href="{{ .href }}">
+  <link rel="alternate" hreflang="{{ .hreflang }}" href="{{ strings.TrimRight "/" .href }}/">
+  {{- end }}
+  {{- else if $hasAlternate }}
+  <link rel="alternate" hreflang="{{ .Site.Language.Locale }}" href="{{ $canonical }}">
+  {{- range .Site.Params.alternates }}
+  {{- $path := partial "alternate-path.html" (dict "page" $ "hreflang" .hreflang) }}
+  {{- if and $path (ne .hreflang "x-default") (ne .hreflang $.Site.Language.Locale) }}
+  <link rel="alternate" hreflang="{{ .hreflang }}" href="{{ strings.TrimRight "/" .href }}{{ $path }}">
+  {{- end }}
+  {{- end }}
   {{- end }}
   {{- with .Site.GetPage "/blog" }}<link rel="alternate" type="application/rss+xml" title="RSS" href="/blog/feed.xml">{{ end }}
   {{- with .OutputFormats.Get "md" }}
@@ -154,16 +171,7 @@
             {{- $base := strings.TrimRight "/" $alt.href -}}
             {{- $noBlog := $alt.noBlog -}}
             {{- $altPath := "" -}}
-            {{- $pageLangUrl := $.Params.langUrl -}}
-            {{- if $pageLangUrl -}}
-              {{- if reflect.IsMap $pageLangUrl -}}
-                {{- with index $pageLangUrl $alt.hreflang -}}
-                  {{- $altPath = . -}}
-                {{- end -}}
-              {{- else -}}
-                {{- $altPath = $pageLangUrl -}}
-              {{- end -}}
-            {{- end -}}
+            {{- $altPath = partial "alternate-path.html" (dict "page" $ "hreflang" $alt.hreflang) -}}
             {{- if not $altPath -}}
               {{- $relPath := replace $.RelPermalink "/index.html" "/" -}}
               {{- if and $isBlogRelated $noBlog -}}
