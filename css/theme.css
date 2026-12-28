@@ -105,7 +105,7 @@ aside::-webkit-scrollbar {
   font-size: 0.85em;
 }
 
-/* Blog post text: justified serif; headings, code and list markers stay monospace */
+/* Blog post text: serif; headings, code and list markers stay monospace */
 .post-body,
 .post-body * {
   font-family: var(--font-serif);
@@ -115,9 +115,12 @@ aside::-webkit-scrollbar {
   font-family: var(--font-mono);
 }
 .post-body :is(p, li) {
-  text-align: justify;
   hyphens: auto;
   -webkit-hyphens: auto;
+}
+/* Justified only where lines are long enough to avoid wide gaps */
+@media (min-width: 768px) {
+  .post-body :is(p, li) { text-align: justify; }
 }
 .post-lede {
   font-family: var(--font-serif);
