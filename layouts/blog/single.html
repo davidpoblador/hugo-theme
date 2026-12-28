@@ -70,7 +70,7 @@
 
 {{ with .Description }}
 <!-- Lead -->
-<p class="text-base md:text-lg font-medium text-neutral-700 dark:text-neutral-300 leading-relaxed mb-10">
+<p class="post-lede text-neutral-700 dark:text-neutral-300 mb-10">
   {{ . }}
 </p>
 {{ end }}
@@ -85,7 +85,7 @@
   </div>
 
   <!-- Article Body -->
-  <article class="text-sm md:text-base leading-[1.8] text-neutral-600 dark:text-neutral-400 space-y-6">
+  <article class="post-body text-[1.125rem] md:text-[1.1875rem] leading-[1.7] text-neutral-600 dark:text-neutral-400 space-y-6">
     {{ .Content }}
   </article>
 </div>

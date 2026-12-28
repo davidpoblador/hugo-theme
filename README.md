@@ -119,6 +119,12 @@ Override the default accent in your site's `css/input.css`:
 }
 ```
 
+## Fonts
+
+Everything is set in Source Code Pro, except the text of blog posts: it is Libertinus Serif, justified from tablet width up, while their headings, code and list markers stay monospace. Both fonts are under the SIL Open Font License and served from `static/s/fonts/`.
+
+`uv run --script scripts/libertinus.py` rebuilds the Libertinus files from the pinned official release. It subsets them to the Latin the sites use and adds a Catalan rule: on pages with `lang="ca"` the font draws `l·l` as `ŀl`, while the text keeps the standard middle dot for search, copying and screen readers.
+
 ## License
 
 MIT

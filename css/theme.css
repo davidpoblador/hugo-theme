@@ -17,8 +17,39 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Local font: Libertinus Serif, the text of blog posts. scripts/libertinus.py builds the files. */
+@font-face {
+  font-family: 'Libertinus Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/s/fonts/libertinus-serif-regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Libertinus Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/s/fonts/libertinus-serif-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Libertinus Serif';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/s/fonts/libertinus-serif-bold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Libertinus Serif';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/s/fonts/libertinus-serif-bold-italic.woff2') format('woff2');
+}
+
 @theme {
   --font-mono: 'Source Code Pro', monospace;
+  --font-serif: 'Libertinus Serif', Georgia, serif;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -72,6 +103,34 @@ aside::-webkit-scrollbar {
   animation: blink 1s step-end infinite;
   margin-left: 2px;
   font-size: 0.85em;
+}
+
+/* Blog post text: serif; headings, code and list markers stay monospace */
+.post-body,
+.post-body * {
+  font-family: var(--font-serif);
+}
+.post-body :is(h1, h2, h3, h4, h5, h6, pre, code, kbd),
+.post-body :is(h1, h2, h3, h4, h5, h6, pre) * {
+  font-family: var(--font-mono);
+}
+.post-body :is(p, li) {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+/* Justified only where lines are long enough to avoid wide gaps */
+@media (min-width: 768px) {
+  .post-body :is(p, li) { text-align: justify; }
+}
+.post-lede {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  line-height: 1.5;
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1rem;
+}
+@media (min-width: 768px) {
+  .post-lede { font-size: 1.45rem; }
 }
 
 /* Markdown article styling */
