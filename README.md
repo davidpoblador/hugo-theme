@@ -27,6 +27,24 @@ Set in `hugo.toml`:
 theme = "hugo-theme"
 ```
 
+## Blog posts in several languages
+
+Each language site publishes its own copy of a post, with a slug in its own language. To link the copies, give each post a `langUrl` table that maps the other sites' languages (their `hreflang` in `params.alternates`) to the post's path there:
+
+```toml
+# content/blog/brooks-fou-aqui/index.md on poblador.cat
+[langUrl]
+en = "/blog/brooks-was-here.html"
+```
+
+```toml
+# content/blog/brooks-was-here/index.md on davidpoblador.com
+[langUrl]
+ca = "/blog/brooks-fou-aqui.html"
+```
+
+Set it on every copy, pointing at all the others: a link exists only on the side that declares it. With it, the post shows an "Also in …" line under its header, the language switcher goes straight to the other copy instead of that site's blog, and the page head gets `hreflang` alternates for search engines. Without an entry for a language, the switcher falls back to that site's blog index or home page.
+
 ## Deep dives
 
 Deep dives are bespoke, self-contained single-page essays with their own inline

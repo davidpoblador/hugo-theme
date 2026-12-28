@@ -1,0 +1,17 @@
+{{- /* ABOUTME: Links a blog post to its versions on the other language sites, from its langUrl front matter. */ -}}
+{{- /* ABOUTME: Shows nothing when the post has no langUrl entry; each link is named in its own language. */ -}}
+{{- $names := dict "ca" "Català" "en" "English" "es" "Español" "sv" "Svenska" -}}
+{{- $links := slice -}}
+{{- range $alt := site.Params.alternates -}}
+  {{- if and (ne $alt.hreflang site.Language.Locale) (ne $alt.hreflang "x-default") -}}
+    {{- with partial "alternate-path.html" (dict "page" $ "hreflang" $alt.hreflang) -}}
+      {{- $links = $links | append (dict "lang" $alt.hreflang "href" (printf "%s%s" (strings.TrimRight "/" $alt.href) .)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $links }}
+<p class="font-mono text-xs text-neutral-500 dark:text-neutral-400 -mt-4 mb-8">
+  {{ T "also_in" }}
+  {{- range $i, $l := . }}{{ if $i }},{{ end }} <a href="{{ $l.href }}" hreflang="{{ $l.lang }}" lang="{{ $l.lang }}" class="text-accent underline underline-offset-2">{{ index $names $l.lang | default $l.lang }}</a>{{ end }}
+</p>
+{{- end -}}
