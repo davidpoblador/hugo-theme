@@ -64,7 +64,9 @@
   {{- end }}
   {{- end }}
   {{- end }}
-  {{- with .Site.GetPage "/blog" }}<link rel="alternate" type="application/rss+xml" title="RSS" href="/blog/feed.xml">{{ end }}
+  {{- with .Site.GetPage "/blog" }}{{ with .OutputFormats.Get "rss" }}
+  <link rel="alternate" type="{{ .MediaType.Type }}" title="{{ site.Title }}" href="{{ .Permalink }}" hreflang="{{ site.Language.Locale }}">
+  {{- end }}{{ end }}
   {{- with .OutputFormats.Get "md" }}
   <link rel="alternate" type="{{ .MediaType }}" href="{{ .RelPermalink }}">
   {{- end }}
